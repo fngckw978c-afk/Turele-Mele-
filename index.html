@@ -2696,8 +2696,7 @@ function calcSalary(y, m) {
             countHolWork++; countBaseWork++; countTichete++; oreEfective += 12; countNopti++;
           } else {
             // 'no-bonus': NOAPTE ÎNCEPE în ziua de sărbătoare din luna precedentă
-            // Terminal închis → holOff silențios, fără banner (nu e nimic de confirmat)
-            countHolOff++;
+            // Terminal închis → shift imposibil, ignorăm complet (nu e holOff confirmabil)
           }
         } else {
           // Tură normală fără sărbătoare
@@ -2765,7 +2764,7 @@ function renderSalary(y, m) {
 
   // Banner sărbători neconfirmate — format nou: "X ture confirmate (Y dacă muncești de ...)"
   let holBanner = '';
-  if (s.countHolOff > 0) {
+  if (s.countHolOff > 0 && s.holOffDays.length > 0) {
     // Construiește lista zilelor concrete: "12 apr (Paștele 1), 25 dec (Crăciun 1)"
     const RO_MON_SHORT = ['ian','feb','mar','apr','mai','iun','iul','aug','sep','oct','nov','dec'];
     const daysList = s.holOffDays.map(({d, m: hm, holName}) => {
